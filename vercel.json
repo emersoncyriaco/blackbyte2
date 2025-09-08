@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "builds": [
     {
       "src": "package.json",
@@ -10,10 +9,7 @@
     },
     {
       "src": "api/handler.ts",
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": ["shared/**", "server/**"]
-      }
+      "use": "@vercel/node"
     }
   ],
   "routes": [
@@ -22,16 +18,8 @@
       "dest": "/api/handler.ts"
     },
     {
-      "handle": "filesystem"
-    },
-    {
       "src": "/(.*)",
-      "dest": "/dist/public/index.html"
+      "dest": "/dist/public/$1"
     }
-  ],
-  "functions": {
-    "api/handler.ts": {
-      "maxDuration": 30
-    }
-  }
+  ]
 }
